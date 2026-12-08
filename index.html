@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Català amb Salma</title>
+<style>
+:root{color-scheme:light;--ink:#222449;--muted:#585975;--purple:#5232bd;--line:#e4ddf7;--lav:#f1ebff}
+*{box-sizing:border-box}body{margin:0;background:#f8f6ff;color:var(--ink);font:1rem/1.5 system-ui,sans-serif}button,input{font:inherit}button{cursor:pointer}button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #7754ed;outline-offset:4px}header{background:white;border-bottom:1px solid var(--line)}.bar,main{max-width:1120px;margin:auto;padding-inline:24px}.bar{height:74px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:850;font-size:1.13rem}.mark{display:inline-grid;place-items:center;background:var(--purple);color:white;border-radius:12px;width:40px;height:40px;margin-right:8px}.secondary,.primary,.option{border-radius:13px;font-weight:750;padding:10px 16px}.secondary{background:white;color:var(--purple);border:1px solid var(--line)}.primary{background:var(--purple);color:white;border:1px solid var(--purple)}.primary:disabled{opacity:.55;cursor:default}.hero{position:relative;overflow:hidden;margin:32px 0 24px;padding:34px 40px;border-radius:24px;background:#282051;color:white}.hero h1{font-size:clamp(2rem,5vw,3.55rem);line-height:1.05;margin:0 0 12px;letter-spacing:-.045em}.hero p{color:#e5ddff;margin:0}.letters{position:absolute;right:35px;top:50%;transform:translateY(-50%) rotate(-12deg);font:italic 800 6rem Georgia;color:#b29afa;pointer-events:none}.layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:20px;align-items:start;padding-bottom:32px}.panel{background:white;border:1px solid var(--line);border-radius:22px;padding:24px}fieldset{border:0;margin:0;padding:0;min-width:0}legend{padding:0;font-size:1.2rem;font-weight:850;margin-bottom:12px}.topic{display:flex;gap:9px;align-items:center;padding:9px 10px;margin-bottom:5px;border-radius:10px;cursor:pointer}.topic:has(input:checked){background:var(--lav)}input[type=checkbox]{accent-color:var(--purple);width:18px;height:18px;flex:none}.muted{color:var(--muted);font-size:.92rem}.meta,.actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}.pill{border-radius:30px;background:var(--lav);color:var(--purple);padding:4px 12px;font-weight:800;font-size:.88rem}.challenge{text-align:center;padding:24px 0 17px}.challenge h2{color:var(--muted);font-size:1.05rem;margin:0 0 5px}.word{font-weight:870;font-size:clamp(2.2rem,6vw,4rem);line-height:1.15;letter-spacing:-.035em;margin:8px 0;overflow-wrap:anywhere}mark{background:#e6d9ff;color:inherit;border-radius:6px;padding:0 2px}.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px;margin-bottom:18px}.option{min-height:53px;border:1px solid var(--line);color:var(--ink);background:#faf8ff;overflow-wrap:anywhere}.option[aria-pressed=true]{border-color:var(--purple);background:#eae0ff}.option.good{border-color:#26835e;background:#e5f7ea;color:#15553c}.option.bad{border-color:#b44c41;background:#fff0eb;color:#8e3027}.feedback{border-radius:12px;padding:13px 15px;margin-bottom:16px;background:#e5f7ea;color:#15553c}.feedback.wrong{background:#fff0eb;color:#8e3027}.feedback p{margin:3px 0 0}[hidden]{display:none!important}.layout.rules-open{grid-template-columns:220px minmax(0,1fr) 290px}aside h2{margin:0 0 12px;font-size:1.2rem}details{border-top:1px solid var(--line);padding:9px 0}summary{cursor:pointer;font-weight:750}details p{margin:8px 0;color:var(--muted)}a{color:var(--purple)}@media(max-width:930px){.layout.rules-open{grid-template-columns:220px minmax(0,1fr)}aside{grid-column:2}}@media(max-width:650px){.bar,main{padding-inline:14px}.hero{padding:26px 20px;margin-top:18px}.letters{display:none}.layout,.layout.rules-open{grid-template-columns:1fr}aside{grid-column:auto}.panel{padding:17px}.topics{display:flex;flex-wrap:wrap;gap:4px}.topic{padding:4px 7px}.brand{font-size:1rem}}
+</style></head>
+<body>
+<header><div class="bar"><span class="brand"><span class="mark" aria-hidden="true">À</span>Català amb Salma</span><button class="secondary" id="toggle" aria-expanded="false" aria-controls="rules">Consulta les normes</button></div></header>
+<main>
+<section class="hero"><h1>Hola, Salma!</h1><p>Tria els temes i practica l’ortografia catalana.</p><span class="letters" aria-hidden="true">à é ü</span></section>
+<div class="layout" id="layout">
+<section class="panel"><fieldset><legend>Temes de pràctica</legend><div class="topics" id="topics"></div></fieldset><p class="muted" id="topicNote" role="status">Pots triar més d’un tema.</p></section>
+<section class="panel" aria-label="Exercici">
+<div class="meta"><span class="pill" id="category"></span><span class="muted" id="score" aria-live="polite">0 encerts de 0</span></div>
+<div class="challenge"><h2 id="prompt"></h2><p class="word" id="word"></p></div>
+<div class="choices" id="choices" role="group" aria-labelledby="prompt"></div>
+<div class="feedback" id="feedback" aria-live="polite" hidden><strong id="verdict"></strong><p id="reason"></p></div>
+<div class="actions"><button class="secondary" id="skip">Salta l’exercici</button><button class="primary" id="check" disabled>Comprova</button></div>
+</section>
+<aside class="panel" id="rules" hidden>
+<h2>Normes i exemples</h2>
+<details open><summary>Accentuació</summary><p>Les agudes s’accentuen si acaben en vocal, en vocal seguida de <b>s</b>, o en <b>-en</b> o <b>-in</b>. Una <b>i</b> o una <b>u</b> final que forma part d’un diftong decreixent no compta com a vocal final. Exemples: <b>camió</b>, <b>després</b>, <b>remei</b>.</p><p>Les planes segueixen la regla inversa (<b>fàcil</b>, <b>canten</b>). Les esdrúixoles sempre s’accentuen (<b>música</b>).</p></details>
+<details open>
+<summary>Accent obert i tancat</summary>
+<p>Primer, troba la síl·laba tònica i decideix si la paraula ha de portar accent gràfic. Si en porta, mira quina és la vocal tònica.</p>
+<ul>
+<li>La <b>a</b> sempre porta accent greu (<b>à</b>), com a <b>català</b>.</li>
+<li>La <b>i</b> i la <b>u</b> sempre porten accent agut (<b>í, ú</b>), com a <b>camí</b> i <b>comú</b>.</li>
+<li>Amb <b>e</b> i <b>o</b>, el signe depèn de com sona la vocal tònica. Si és oberta, escriu <b>è</b> (<b>matèria</b>) o <b>ò</b> (<b>arròs</b>). Si és tancada, escriu <b>é</b> (<b>també</b>) o <b>ó</b> (<b>camió</b>).</li>
+</ul>
+<p>Si dubtes sobre el so, consulta el diccionari. Hi ha pronúncies diferents segons el parlar, i en alguns mots s’admeten dues grafies, com <b>cafè</b> i <b>café</b>.</p>
+</details>
+<details open>
+<summary>Diftongs</summary>
+<p>En un diftong, dos sons vocàlics es pronuncien <b>dins de la mateixa síl·laba</b>. Una <b>i</b> o una <b>u</b> fa de semivocal, un so més breu que acompanya la vocal principal.</p>
+<ul>
+<li><b>Decreixent.</b> La <b>i</b> o la <b>u</b> va després de la vocal principal. Fixa’t en <b>ai</b> a <b>ai-re</b>, <b>eu</b> a <b>peu</b>, <b>oi</b> a <b>boi-ra</b> i <b>iu</b> a <b>es-tiu</b>.</li>
+<li><b>Creixent.</b> El so breu va davant de la vocal principal. És el cas de la <b>u</b> pronunciada després de <b>q</b> o <b>g</b> a <b>qua-tre</b>, <b>guant</b> i <b>pin-güí</b>. També passa amb la <b>i</b> d’<b>io-gurt</b> i la de <b>no-ia</b>, que va amb la vocal següent.</li>
+</ul>
+<p>En <b>gui-tar-ra</b> i <b>quin-ze</b> la <b>u</b> és muda. En <b>pin-güí</b> la dièresi indica que la <b>u</b> sí que sona i forma diftong amb la <b>í</b>.</p>
+</details>
+<details open>
+<summary>Hiats</summary>
+<p>En un hiat, dues vocals seguides es pronuncien <b>en síl·labes diferents</b>. Cada vocal té el seu lloc quan separes la paraula.</p>
+<ul>
+<li>Quan es troben dues vocals del grup <b>a, e, o</b>, se separen. Per exemple, <b>po-e-ta</b>, <b>te-a-tre</b> i <b>co-et</b>.</li>
+<li>Si una <b>i</b> o una <b>u</b> després d’una altra vocal forma una síl·laba pròpia, l’accent o la dièresi poden ajudar-te a veure el hiat. A <b>pa-ís</b> i <b>ve-í</b>, les regles d’accentuació demanen accent. A <b>ra-ïm</b> o <b>ta-üt</b>, la dièresi marca la separació.</li>
+<li>També hi ha hiats sense cap signe. A <b>di-ent</b> i <b>tri-ar</b>, la <b>i</b> i la vocal següent van en síl·labes diferents.</li>
+</ul>
+<p>Prova-ho en veu alta. A <b>fei-na</b>, <b>ei</b> queda junt. A <b>ve-ï-na</b>, <b>e</b> i <b>ï</b> se separen.</p>
+</details>
+<details><summary>Dièresi</summary><p>La dièresi indica que sona la <b>u</b> en grups com <b>güe</b> o <b>qüi</b> (<b>pingüí</b>, <b>aqüífer</b>). També pot marcar que la <b>i</b> o la <b>u</b> forma una síl·laba diferent (<b>raïm</b>, <b>taüt</b>). Si les regles exigeixen accent sobre aquesta vocal, hi posem l’accent (<b>país</b>).</p></details>
+<details><summary>Síl·laba tònica</summary><p>És la síl·laba que pronunciem amb més força. En una paraula aguda és l’última (ca-<b>mí</b>), en una plana la penúltima (<b>ca</b>-sa) i en una esdrúixola l’antepenúltima (<b>mú</b>-si-ca).</p></details>
+<p class="muted">Fonts: <a href="https://www.iec.cat/llengua/documents/ortografia_catalana_versio_digital.pdf#page=89">Ortografia catalana</a> i <a href="https://giec.iec.cat/textgramatica/codi/2.5">Gramàtica de la llengua catalana</a> (IEC).</p></aside>
+</div></main>
+<script>
+const labels = {accent:'Accentuació', diftong:'Diftongs', hiat:'Hiats', dieresi:'Dièresi', tonica:'Síl·laba tònica'};
+const bank = [];
+const accents = [
+ ['camió','ca-mi-ó','aguda','acaba en vocal'],['cafè','ca-fè','aguda','acaba en vocal'],['també','tam-bé','aguda','acaba en vocal'],['després','des-prés','aguda','acaba en vocal seguida de s'],['arròs','ar-ròs','aguda','acaba en vocal seguida de s'],['català','ca-ta-là','aguda','acaba en vocal'],['jardí','jar-dí','aguda','acaba en vocal'],['comú','co-mú','aguda','acaba en vocal'],['entén','en-tén','aguda','acaba en -en'],['país','pa-ís','aguda','acaba en vocal seguida de s'],['fàcil','fà-cil','plana','acaba en -l'],['túnel','tú-nel','plana','acaba en -l'],['plàtan','plà-tan','plana','acaba en -an'],['pèsol','pè-sol','plana','acaba en -l'],['mòbil','mò-bil','plana','acaba en -l'],['música','mú-si-ca','esdrúixola','les esdrúixoles sempre s’accentuen'],['màquina','mà-qui-na','esdrúixola','les esdrúixoles sempre s’accentuen'],['pàgina','pà-gi-na','esdrúixola','les esdrúixoles sempre s’accentuen'],['pel·lícula','pel-lí-cu-la','esdrúixola','les esdrúixoles sempre s’accentuen'],['brúixola','brúi-xo-la','esdrúixola','les esdrúixoles sempre s’accentuen']
+];
+const plain = s => s.normalize('NFD').replace(/[\u0300\u0301]/g,'').normalize('NFC');
+for (const [word, syllables, kind, why] of accents) {
+ const base = plain(word);
+ const wrongGrave = word.replace(/[èò]/g, c => ({è:'é',ò:'ó'})[c]);
+ const wrongAcute = word.replace(/[éó]/g, c => ({é:'è',ó:'ò'})[c]);
+ const misplaced = base.replace(/[aeiou](?=.*[aeiou])/u, c => ({a:'à',e:'é',i:'í',o:'ó',u:'ú'})[c]);
+ const hasRegionalAccent = ['cafè', 'pèsol'].includes(word);
+ const options = [...new Set([word, base, misplaced, ...(hasRegionalAccent ? [] : [wrongGrave, wrongAcute])])];
+ const vowel = word.match(/[àèòéíóú]/)[0];
+ const accentType = /[àèò]/.test(vowel) ? "greu" : "agut";
+ const accentReason = /[èòéó]/.test(vowel) ? " perquè la vocal tònica és " + (accentType === "greu" ? "oberta" : "tancada") : "";
+ bank.push({type:'accent',word:base,prompt:'Quina és la forma correcta?',options,answer:word,reason:word+' ('+syllables+') és '+kind+' i porta accent perquè '+why+'. S’escriu amb '+vowel+' (accent '+accentType+')'+accentReason+'.'});
+ bank.push({type:'tonica',word,prompt:'Quina síl·laba és la tònica?',options:syllables.split('-'),answer:syllables.split('-').find(s => /[àèòéíóú]/.test(s)),reason:'La síl·laba que sona amb més força a '+syllables+' és la '+({aguda:'darrera',plana:'penúltima',esdrúixola:'antepenúltima'})[kind]+'.'});
+}
+for (const [word,syllables,kind,why] of [
+ ['paper','pa-per','aguda','acaba en -r'],['animal','a-ni-mal','aguda','acaba en -l'],['remei','re-mei','aguda','acaba en un diftong decreixent'],['casa','ca-sa','plana','acaba en vocal'],['sopes','so-pes','plana','acaba en vocal seguida de s'],['canten','can-ten','plana','acaba en -en'],['cotxe','cot-xe','plana','acaba en vocal'],['examen','e-xa-men','plana','acaba en -en'],['pastís','pas-tís','aguda','acaba en vocal seguida de s']
+]) {
+ const alternatives = [...word.matchAll(/[aeiou]/g)].map(({0:c,index})=>word.slice(0,index)+({a:'à',e:'è',i:'í',o:'ò',u:'ú'})[c]+word.slice(index+1));
+ bank.push({type:'accent',word:plain(word),prompt:'Quina és la forma correcta?',options:[word,...alternatives.slice(0,2)],answer:word,reason:word+' ('+syllables+') és '+kind+' i '+(plain(word)===word?'no ':'')+'porta accent perquè '+why+'.'});
+}
+for (const [type, rows] of Object.entries({
+ diftong:[['aire','ai','ai-re'],['peu','eu','peu'],['boira','oi','boi-ra'],['causa','au','cau-sa'],['feina','ei','fei-na'],['cuina','ui','cui-na'],['estiu','iu','es-tiu'],['quatre','ua','qua-tre'],['guant','ua','guant'],['aigua','ua','ai-gua'],['meu','eu','meu'],['nou','ou','nou']],
+ hiat:[['poeta','oe','po-e-ta'],['teatre','ea','te-a-tre'],['país','aí','pa-ís'],['veïna','eï','ve-ï-na'],['raïm','aï','ra-ïm'],['taüt','aü','ta-üt'],['coet','oe','co-et'],['peó','eó','pe-ó'],['lleó','eó','lle-ó'],['real','ea','re-al'],['idea','ea','i-de-a'],['oceà','eà','o-ce-à']]
+})) {
+ for (const [word,pair,syllables] of rows) {
+  const answer = type==='hiat'?'Hiat':'Diftong';
+  const reason = pair+' forma '+(type==='hiat'?'un hiat perquè les vocals es pronuncien en síl·labes diferents':'un diftong perquè les vocals es pronuncien en la mateixa síl·laba')+' ('+syllables+').';
+  for (const mode of ['classifica','separa']) {
+   const glue = syllables.replace(pair[0]+'-'+pair[1], pair);
+   const split = syllables.replace(pair, pair[0]+'-'+pair[1]);
+   bank.push({type,word,pair,prompt:mode==='classifica'?'Les vocals marcades formen un diftong o un hiat?':'Com se separa aquesta paraula en síl·labes?',options:mode==='classifica'?['Diftong','Hiat']:[glue,split],answer:mode==='classifica'?answer:syllables,reason});
+  }
+ }
+}
+for (const [word, index, why] of [
+ ['raïm',2,'la ï forma una síl·laba separada de la a (ra-ïm)'],['veïna',2,'la ï forma una síl·laba separada de la e (ve-ï-na)'],['taüt',2,'la ü forma una síl·laba separada de la a (ta-üt)'],['peüc',2,'la ü forma una síl·laba separada de la e (pe-üc)'],['pingüí',4,'la ü indica que la u de güí es pronuncia'],['qüestió',1,'la ü indica que la u de qüe es pronuncia'],['lingüista',4,'la ü indica que la u de güi es pronuncia'],['freqüent',4,'la ü indica que la u de qüe es pronuncia'],['guitarra',1,'la u de gui és muda'],['guerra',1,'la u de gue és muda'],['quinze',1,'la u de qui és muda'],['esquena',3,'la u de que és muda']
+]) {
+ const base = word.replace(/[ïü]/g,c=>c==='ï'?'i':'u');
+ const marked = base.slice(0,index)+(base[index]==='i'?'ï':'ü')+base.slice(index+1);
+ bank.push({type:'dieresi',word:base,prompt:'Cal posar-hi dièresi?',options:[base,marked],answer:word,reason:'S’escriu '+word+' perquè '+why+'.'});
+}
+const el = id => document.getElementById(id);
+function shuffle(items) {
+ const result = [...items];
+ for (let i=result.length-1;i>0;i--) {
+  const j=Math.floor(Math.random()*(i+1));
+  [result[i],result[j]]=[result[j],result[i]];
+ }
+ return result;
+}
+const active = new Set(Object.keys(labels));
+let pool=[], current, selected, graded=false, total=0, correct=0;
+for (const [id,label] of Object.entries(labels)) {
+ const row=document.createElement('label');
+ row.className='topic';
+ const input=document.createElement('input');
+ input.type='checkbox';
+ input.checked=true;
+ row.append(input,label);
+ el('topics').append(row);
+ input.addEventListener('change',()=>{
+  if (!input.checked && active.size===1) {
+   input.checked=true;
+   el('topicNote').textContent='Deixa com a mínim un tema seleccionat.';
+   return;
+  }
+  if (input.checked) active.add(id);
+  else active.delete(id);
+  el('topicNote').textContent='Pots triar més d’un tema.';
+  pool=[];
+  if (!active.has(current.type)) next();
+ });
+}
+function next() {
+ if (!pool.length) {
+  pool=shuffle(bank.filter(item=>active.has(item.type)));
+  if (pool.at(-1)?.word===current?.word && pool.length>1) pool.unshift(pool.pop());
+ }
+ const alternatives=pool.filter(item=>item.word!==current?.word);
+ const item=alternatives.at(-1) ?? pool.at(-1);
+ pool.splice(pool.indexOf(item),1);
+ current=item;
+ selected=undefined;
+ graded=false;
+ el('category').textContent=labels[current.type];
+ el('prompt').textContent=current.prompt;
+ el('word').textContent=current.word;
+ if(current.pair) {
+  const start=current.word.indexOf(current.pair);
+  const mark=document.createElement('mark');
+  mark.textContent=current.pair;
+  el('word').replaceChildren(current.word.slice(0,start),mark,current.word.slice(start+current.pair.length));
+ }
+ el('choices').replaceChildren();
+ for(const option of shuffle(current.options)) {
+  const button=document.createElement('button');
+  button.className='option';
+  button.textContent=option;
+  button.setAttribute('aria-pressed','false');
+  button.addEventListener('click',()=>{
+   if(graded) return;
+   selected=option;
+   for(const choice of el('choices').children) choice.setAttribute('aria-pressed',String(choice===button));
+   el('check').disabled=false;
+  });
+  el('choices').append(button);
+ }
+ el('feedback').hidden=true;
+ el('skip').hidden=false;
+ el('check').textContent='Comprova';
+ el('check').disabled=true;
+}
+function advance() {
+ next();
+ el('choices').firstElementChild.focus();
+}
+el('skip').addEventListener('click',advance);
+el('check').addEventListener('click',()=>{
+ if(graded) {advance();return;}
+ if(selected===undefined) return;
+ graded=true;
+ total++;
+ const ok=selected===current.answer;
+ if(ok) correct++;
+ el('score').textContent=correct+' encerts de '+total;
+ for(const choice of el('choices').children) {
+  choice.disabled=true;
+  if(choice.textContent===current.answer) choice.classList.add('good');
+  else if(choice.textContent===selected) choice.classList.add('bad');
+ }
+ el('verdict').textContent=ok?'Molt bé!':'La resposta correcta és «'+current.answer+'».';
+ el('reason').textContent=current.reason;
+ el('feedback').classList.toggle('wrong',!ok);
+ el('feedback').hidden=false;
+ el('skip').hidden=true;
+ el('check').textContent='Següent exercici';
+});
+el('toggle').addEventListener('click',()=>{
+ const show=el('rules').hidden;
+ el('rules').hidden=!show;
+ el('layout').classList.toggle('rules-open',show);
+ el('toggle').setAttribute('aria-expanded',String(show));
+ el('toggle').textContent=show?'Amaga les normes':'Consulta les normes';
+ if(show && matchMedia('(max-width: 930px)').matches) el('rules').scrollIntoView({block:'nearest'});
+});
+next();
+</script></body></html>
